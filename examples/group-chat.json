@@ -1,0 +1,31 @@
+{
+  "source": {
+    "scope": "demo-club",
+    "kind": "group_chat",
+    "id": "group-chat-demo"
+  },
+  "messages": [
+    {
+      "anchor": "msg-07",
+      "author": "a",
+      "date": "2026-04-08",
+      "text": "轮值排班问题已经解决。我们让两个人搭档，每人先带十分钟。"
+    }
+  ],
+  "candidates": [
+    {
+      "anchor": "msg-07",
+      "author": "a",
+      "disposition": "ready",
+      "signals": [
+        {
+          "kind": "problem",
+          "status": "resolved",
+          "topic": "轮值排班",
+          "summary": "已通过双人搭档、短时主持解决排班问题",
+          "quote": "轮值排班问题已经解决。我们让两个人搭档，每人先带十分钟。"
+        }
+      ]
+    }
+  ]
+}

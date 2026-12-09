@@ -1,0 +1,91 @@
+{
+  "source": {
+    "scope": "demo-club",
+    "kind": "workshop",
+    "id": "workshop-demo"
+  },
+  "messages": [
+    {
+      "anchor": "00:04:10",
+      "author": "a",
+      "date": "2026-03-04",
+      "text": "总是同一个人主持。我想试试轮值，但不知道怎样排班才能让新人愿意接手。"
+    },
+    {
+      "anchor": "00:04:48",
+      "author": "b",
+      "date": "2026-03-04",
+      "text": "轮值先从主持十分钟开始。我可以分享我们用过的轮值表。"
+    },
+    {
+      "anchor": "00:05:23",
+      "author": "a",
+      "date": "2026-03-04",
+      "text": "先主持十分钟，这个我愿意试。这样我可以先找人带一个小环节。"
+    },
+    {
+      "anchor": "00:06:00",
+      "author": "unmapped",
+      "date": "2026-03-04",
+      "text": "我也想要一份轮值表。"
+    }
+  ],
+  "candidates": [
+    {
+      "anchor": "00:04:10",
+      "author": "a",
+      "disposition": "ready",
+      "signals": [
+        {
+          "kind": "problem",
+          "status": "active",
+          "topic": "轮值排班",
+          "summary": "想让新人接手主持，希望了解排班方法",
+          "quote": "总是同一个人主持。我想试试轮值，但不知道怎样排班才能让新人愿意接手。"
+        }
+      ]
+    },
+    {
+      "anchor": "00:04:48",
+      "author": "b",
+      "disposition": "ready",
+      "signals": [
+        {
+          "kind": "offer",
+          "status": "active",
+          "topic": "轮值表",
+          "summary": "愿分享使用过的轮值表",
+          "quote": "轮值先从主持十分钟开始。我可以分享我们用过的轮值表。"
+        }
+      ]
+    },
+    {
+      "anchor": "00:05:23",
+      "author": "a",
+      "disposition": "ready",
+      "signals": [
+        {
+          "kind": "interest",
+          "status": "active",
+          "topic": "短时主持",
+          "summary": "愿意尝试让新人先主持一个小环节",
+          "quote": "先主持十分钟，这个我愿意试。这样我可以先找人带一个小环节。"
+        }
+      ]
+    },
+    {
+      "anchor": "00:06:00",
+      "author": "unmapped",
+      "disposition": "ready",
+      "signals": [
+        {
+          "kind": "interest",
+          "status": "active",
+          "topic": "轮值表",
+          "summary": "想参考一份轮值表",
+          "quote": "我也想要一份轮值表。"
+        }
+      ]
+    }
+  ]
+}

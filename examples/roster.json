@@ -1,0 +1,11 @@
+{
+  "scope": "demo-club",
+  "members": {
+    "a": [
+      "demo-A"
+    ],
+    "b": [
+      "demo-B"
+    ]
+  }
+}
