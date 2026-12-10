@@ -37,7 +37,7 @@ def prior_records(db_path):
 
 
 def build_prompt(source, messages, roster, prior):
-    return f"""你在执行仓库里的 member-insights-crm Skill。先读 SKILL.md 和 references/batch.md，按其中规则工作。
+    return f"""你在执行仓库里的 auto-crm-update Skill。先读 SKILL.md 和 references/batch.md，按其中规则工作。
 
 任务：从下面这批发言中提取成员线索，输出一个批次 JSON（格式见 references/batch.md）。
 - source 固定为：{json.dumps(source, ensure_ascii=False)}
