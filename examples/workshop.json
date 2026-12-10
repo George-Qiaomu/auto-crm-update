@@ -6,84 +6,97 @@
   },
   "messages": [
     {
-      "anchor": "00:04:10",
-      "author": "a",
+      "anchor": "00:04:10@L2",
+      "author": "wxid_demo_a",
       "date": "2026-03-04",
-      "text": "总是同一个人主持。我想试试轮值，但不知道怎样排班才能让新人愿意接手。"
+      "text": "我们组复盘的时候，新老师都等我先点评，自己不说遇到了什么困难。我想少给意见、多提问，但不知道开场该怎么问。"
     },
     {
-      "anchor": "00:04:48",
-      "author": "b",
+      "anchor": "00:04:48@L3",
+      "author": "wxid_demo_b",
       "date": "2026-03-04",
-      "text": "轮值先从主持十分钟开始。我可以分享我们用过的轮值表。"
+      "text": "我们组用过匿名卡片：每人先写一张卡，写完再轮流读。我可以把主持提纲发给大家。"
     },
     {
-      "anchor": "00:05:23",
-      "author": "a",
+      "anchor": "00:05:23@L4",
+      "author": "wxid_demo_a",
       "date": "2026-03-04",
-      "text": "先主持十分钟，这个我愿意试。这样我可以先找人带一个小环节。"
+      "text": "先写卡片再说，这个我下次教研就试。"
     },
     {
-      "anchor": "00:06:00",
-      "author": "unmapped",
+      "anchor": "00:06:00@L5",
+      "author": "unmapped:SPEAKER_02",
       "date": "2026-03-04",
-      "text": "我也想要一份轮值表。"
+      "text": "我也想要那份提纲。"
     }
   ],
   "candidates": [
     {
-      "anchor": "00:04:10",
-      "author": "a",
+      "anchor": "00:04:10@L2",
+      "author": "wxid_demo_a",
       "disposition": "ready",
       "signals": [
         {
           "kind": "problem",
           "status": "active",
-          "topic": "轮值排班",
-          "summary": "想让新人接手主持，希望了解排班方法",
-          "quote": "总是同一个人主持。我想试试轮值，但不知道怎样排班才能让新人愿意接手。"
+          "topic": "复盘时新人不开口",
+          "tags": [
+            "复盘",
+            "新人"
+          ],
+          "summary": "复盘时新老师等组长先点评，不说自己的困难",
+          "quote": "新老师都等我先点评，自己不说遇到了什么困难。"
         }
       ]
     },
     {
-      "anchor": "00:04:48",
-      "author": "b",
+      "anchor": "00:04:48@L3",
+      "author": "wxid_demo_b",
       "disposition": "ready",
       "signals": [
         {
           "kind": "offer",
           "status": "active",
-          "topic": "轮值表",
-          "summary": "愿分享使用过的轮值表",
-          "quote": "轮值先从主持十分钟开始。我可以分享我们用过的轮值表。"
+          "topic": "匿名卡片复盘提纲",
+          "tags": [
+            "复盘"
+          ],
+          "summary": "做过匿名卡片复盘，愿分享主持提纲",
+          "quote": "我可以把主持提纲发给大家。"
         }
       ]
     },
     {
-      "anchor": "00:05:23",
-      "author": "a",
+      "anchor": "00:05:23@L4",
+      "author": "wxid_demo_a",
       "disposition": "ready",
       "signals": [
         {
           "kind": "interest",
           "status": "active",
-          "topic": "短时主持",
-          "summary": "愿意尝试让新人先主持一个小环节",
-          "quote": "先主持十分钟，这个我愿意试。这样我可以先找人带一个小环节。"
+          "topic": "先写卡片再说",
+          "tags": [
+            "复盘"
+          ],
+          "summary": "打算下次教研先让大家写卡片再发言",
+          "quote": "先写卡片再说，这个我下次教研就试。"
         }
       ]
     },
     {
-      "anchor": "00:06:00",
-      "author": "unmapped",
+      "anchor": "00:06:00@L5",
+      "author": "unmapped:SPEAKER_02",
       "disposition": "ready",
       "signals": [
         {
           "kind": "interest",
           "status": "active",
-          "topic": "轮值表",
-          "summary": "想参考一份轮值表",
-          "quote": "我也想要一份轮值表。"
+          "topic": "匿名卡片复盘提纲",
+          "tags": [
+            "复盘"
+          ],
+          "summary": "想要匿名卡片复盘的提纲",
+          "quote": "我也想要那份提纲。"
         }
       ]
     }

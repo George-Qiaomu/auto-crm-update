@@ -1,0 +1,106 @@
+{
+  "source": {
+    "scope": "demo-club",
+    "kind": "workshop",
+    "id": "workshop-demo"
+  },
+  "messages": [
+    {
+      "anchor": "00:04:10@L2",
+      "author": "wxid_demo_a",
+      "date": "2026-03-04",
+      "text": "我们组复盘的时候，新老师都等我先点评，自己不说遇到了什么困难。我想少给意见、多提问，但不知道开场该怎么问。"
+    },
+    {
+      "anchor": "00:04:48@L3",
+      "author": "wxid_demo_b",
+      "date": "2026-03-04",
+      "text": "我们组用过匿名卡片：每人先写一张卡，写完再轮流读。我可以把主持提纲发给大家。"
+    },
+    {
+      "anchor": "00:05:23@L4",
+      "author": "wxid_demo_a",
+      "date": "2026-03-04",
+      "text": "先写卡片再说，这个我下次教研就试。"
+    },
+    {
+      "anchor": "00:06:00@L5",
+      "author": "unmapped:SPEAKER_02",
+      "date": "2026-03-04",
+      "text": "我也想要那份提纲。"
+    }
+  ],
+  "candidates": [
+    {
+      "anchor": "00:04:10@L2",
+      "author": "wxid_demo_a",
+      "disposition": "ready",
+      "signals": [
+        {
+          "kind": "interest",
+          "status": "active",
+          "topic": "复盘时少点评、多提问",
+          "summary": "希望在小组复盘时少给意见、多提问，让新老师自己说出遇到的困难。",
+          "quote": "我们组复盘的时候，新老师都等我先点评，自己不说遇到了什么困难。我想少给意见、多提问",
+          "tags": [
+            "复盘",
+            "新人",
+            "提问"
+          ]
+        },
+        {
+          "kind": "problem",
+          "status": "active",
+          "topic": "复盘开场提问",
+          "summary": "小组复盘时新老师等其先点评，自己不知道开场该怎么问。",
+          "quote": "我们组复盘的时候，新老师都等我先点评，自己不说遇到了什么困难。我想少给意见、多提问，但不知道开场该怎么问。",
+          "tags": [
+            "复盘",
+            "提问",
+            "主持"
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": "00:04:48@L3",
+      "author": "wxid_demo_b",
+      "disposition": "ready",
+      "signals": [
+        {
+          "kind": "offer",
+          "status": "active",
+          "topic": "分享匿名卡片活动的主持提纲",
+          "summary": "愿意向大家分享主持提纲，供参考先写匿名卡片、再轮流读的做法。",
+          "quote": "我们组用过匿名卡片：每人先写一张卡，写完再轮流读。我可以把主持提纲发给大家。",
+          "tags": [
+            "主持"
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": "00:05:23@L4",
+      "author": "wxid_demo_a",
+      "disposition": "ready",
+      "signals": [
+        {
+          "kind": "interest",
+          "status": "active",
+          "topic": "教研讨论先写卡片再发言",
+          "summary": "打算在下次教研时试用先写卡片再发言的流程。",
+          "quote": "先写卡片再说，这个我下次教研就试。",
+          "tags": [
+            "主持"
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": "00:06:00@L5",
+      "author": "unmapped:SPEAKER_02",
+      "disposition": "review",
+      "reason": "说话人尚未确认，无法将索取提纲的意愿归入成员记录。"
+    }
+  ]
+}

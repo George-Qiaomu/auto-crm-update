@@ -2,30 +2,88 @@
   "source": {
     "scope": "demo-club",
     "kind": "group_chat",
-    "id": "group-chat-demo"
+    "id": "demo-group@chatroom"
   },
   "messages": [
     {
-      "anchor": "msg-07",
-      "author": "a",
+      "anchor": "7300000000000000601",
+      "author": "wxid_demo_c",
+      "date": "2026-04-06",
+      "text": "我带的项目组每周复盘也很安静，大家只报进度不提问题。有没有好用的复盘提纲？"
+    },
+    {
+      "anchor": "7300000000000000701",
+      "author": "wxid_demo_a",
       "date": "2026-04-08",
-      "text": "轮值排班问题已经解决。我们让两个人搭档，每人先带十分钟。"
+      "text": "新人不开口的问题算是解决了。上周教研用了匿名卡片，新老师第一次主动说了卡在哪里。现在每次复盘都先写卡片。"
+    },
+    {
+      "anchor": "7300000000000000801",
+      "author": "wxid_demo_b",
+      "date": "2026-04-08",
+      "text": "太好了，恭喜！"
     }
   ],
   "candidates": [
     {
-      "anchor": "msg-07",
-      "author": "a",
+      "anchor": "7300000000000000601",
+      "author": "wxid_demo_c",
+      "disposition": "ready",
+      "signals": [
+        {
+          "kind": "problem",
+          "status": "active",
+          "topic": "复盘太安静",
+          "tags": [
+            "复盘"
+          ],
+          "summary": "项目组复盘只报进度不提问题，想找好用的复盘提纲",
+          "quote": "大家只报进度不提问题。有没有好用的复盘提纲？"
+        }
+      ]
+    },
+    {
+      "anchor": "7300000000000000701",
+      "author": "wxid_demo_a",
       "disposition": "ready",
       "signals": [
         {
           "kind": "problem",
           "status": "resolved",
-          "topic": "轮值排班",
-          "summary": "已通过双人搭档、短时主持解决排班问题",
-          "quote": "轮值排班问题已经解决。我们让两个人搭档，每人先带十分钟。"
+          "topic": "复盘时新人不开口",
+          "tags": [
+            "复盘",
+            "新人"
+          ],
+          "follows": {
+            "source": "workshop-demo",
+            "anchor": "00:04:10@L2",
+            "topic": "复盘时新人不开口"
+          },
+          "summary": "用匿名卡片后新老师主动说出卡点，问题已解决",
+          "quote": "新人不开口的问题算是解决了。"
+        },
+        {
+          "kind": "interest",
+          "status": "trying",
+          "topic": "先写卡片再说",
+          "tags": [
+            "复盘"
+          ],
+          "follows": {
+            "source": "workshop-demo",
+            "anchor": "00:05:23@L4",
+            "topic": "先写卡片再说"
+          },
+          "summary": "现在每次复盘都先写卡片",
+          "quote": "现在每次复盘都先写卡片。"
         }
       ]
+    },
+    {
+      "anchor": "7300000000000000801",
+      "author": "wxid_demo_b",
+      "disposition": "omit"
     }
   ]
 }

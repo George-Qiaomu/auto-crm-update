@@ -13,7 +13,7 @@ from pathlib import Path
 
 SOURCE_KINDS = {"workshop", "group_chat", "survey"}
 SIGNAL_KINDS = {"interest", "problem", "offer"}
-SIGNAL_STATUSES = {"active", "resolved", "withdrawn"}
+SIGNAL_STATUSES = {"active", "trying", "resolved", "withdrawn"}
 
 
 def json_text(value):
@@ -38,7 +38,7 @@ def by_anchor(entries, label):
     return index
 
 
-def read_signals(candidate, text):
+def read_signals(candidate, text, allowed_tags=None):
     signals = candidate.get("signals")
     if not isinstance(signals, list) or not signals:
         raise ValueError("no_signals")
@@ -58,16 +58,41 @@ def read_signals(candidate, text):
         if (kind, topic) in topics:
             raise ValueError("duplicate_topic_in_turn")
         topics.add((kind, topic))
-        clean_signals.append({
+        clean = {
             "kind": kind,
             "status": status,
             "topic": topic,
             "summary": required_text(signal.get("summary"), "summary"),
-        })
+            "tags": read_tags(signal.get("tags", []), allowed_tags),
+        }
+        if signal.get("follows") is not None:
+            clean["follows"] = read_follows(signal["follows"])
+        elif status in {"resolved", "withdrawn"}:
+            raise ValueError("closing_signal_needs_follows")
+        clean_signals.append(clean)
     return sorted(clean_signals, key=lambda item: (item["kind"], item["topic"]))
 
 
-def make_row(source, anchor, candidate, message, members):
+def read_tags(tags, allowed=None):
+    """Tags drive introductions and topics, so they come from the roster's fixed list."""
+    if not isinstance(tags, list):
+        raise ValueError("invalid_tags")
+    clean = sorted({required_text(tag, "tag") for tag in tags})
+    unknown = [tag for tag in clean if allowed is not None and tag not in allowed]
+    if unknown:
+        raise ValueError(f"unknown_tag:{','.join(unknown)}")
+    return clean
+
+
+def read_follows(follows):
+    """An explicit link to the earlier signal this one updates."""
+    if not isinstance(follows, dict):
+        raise ValueError("invalid_follows")
+    return {field: required_text(follows.get(field), f"follows.{field}")
+            for field in ("source", "anchor", "topic")}
+
+
+def make_row(source, anchor, candidate, message, members, allowed_tags=None):
     if message is None:
         raise ValueError("missing_source_anchor")
     author = required_text(message.get("author"), "message.author")
@@ -83,7 +108,7 @@ def make_row(source, anchor, candidate, message, members):
         raise ValueError("invalid_source_date") from error
     if observed_date != raw_date:
         raise ValueError("invalid_source_date")
-    signals = read_signals(candidate, required_text(message.get("text"), "message.text"))
+    signals = read_signals(candidate, required_text(message.get("text"), "message.text"), allowed_tags)
     key_basis = [source["scope"], source["kind"], source["id"], anchor]
     key = hashlib.sha256(json_text(key_basis).encode("utf-8")).hexdigest()
     return {
@@ -122,7 +147,7 @@ def plan(batch, roster):
             result["review"].append({"anchor": anchor, "reason": reason})
             continue
         try:
-            row = make_row(source, anchor, candidate, messages.get(anchor), members)
+            row = make_row(source, anchor, candidate, messages.get(anchor), members, roster.get("tags"))
         except (ValueError, TypeError) as error:
             result["review"].append({"anchor": anchor, "reason": str(error)})
             continue
@@ -131,8 +156,39 @@ def plan(batch, roster):
     return result
 
 
+def signal_ref(source_id, anchor, topic):
+    return f"{source_id}@{anchor}/{topic}"
+
+
+def resolve_threads(db, row):
+    """Give each signal the thread of the earlier signal it follows, or start one."""
+    signals = []
+    for signal in row["signals"]:
+        signal = dict(signal)
+        follows = signal.pop("follows", None)
+        if follows is None:
+            signal["thread"] = signal_ref(row["source"]["id"], row["source"]["anchor"], signal["topic"])
+        else:
+            earlier = db.execute(
+                "SELECT member_id, signals_json FROM crm_insights WHERE "
+                "json_extract(source_json, '$.scope') = ? AND json_extract(source_json, '$.id') = ? "
+                "AND json_extract(source_json, '$.anchor') = ?",
+                (row["source"]["scope"], follows["source"], follows["anchor"])).fetchone()
+            if earlier is None:
+                raise LookupError("follows_missing")
+            if earlier[0] != row["member_id"]:
+                raise LookupError("follows_other_member")
+            match = [item for item in json.loads(earlier[1]) if item["topic"] == follows["topic"]]
+            if len(match) != 1:
+                raise LookupError("follows_topic_missing")
+            signal["thread"] = match[0].get("thread") or signal_ref(
+                follows["source"], follows["anchor"], follows["topic"])
+        signals.append(signal)
+    return signals
+
+
 def apply_local(rows, path):
-    outcomes = {"created": [], "unchanged": [], "conflict": []}
+    outcomes = {"created": [], "unchanged": [], "conflict": [], "review": []}
     with closing(sqlite3.connect(path, timeout=15)) as db, db:
         db.execute("BEGIN IMMEDIATE")
         db.execute("""CREATE TABLE IF NOT EXISTS crm_insights (
@@ -144,8 +200,14 @@ def apply_local(rows, path):
         )""")
         for row in rows:
             key = row["key"]
+            try:
+                signals = resolve_threads(db, row)
+            except LookupError as error:
+                outcomes["review"].append({"key": key, "anchor": row["source"]["anchor"],
+                                           "reason": str(error.args[0])})
+                continue
             values = (row["member_id"], row["date"], json_text(row["source"]),
-                      json_text(row["signals"]))
+                      json_text(signals))
             insert = db.execute("INSERT INTO crm_insights VALUES (?, ?, ?, ?, ?) "
                                 "ON CONFLICT(key) DO NOTHING", (key, *values))
             readback = db.execute("SELECT member_id, observed_date, source_json, signals_json "

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一句话怎样进入成员 CRM</title>
+<meta name="description" content="用模拟数据展示：工作坊和微信群里的一句话，经过转写、AI 提取、代码核对，写入成员 CRM，再变成跟进和引荐。每一步附真实代码。">
+<style>
+:root{--paper:#faf6ef;--ink:#222020;--soft:#6b6560;--hair:#ddd5c8;--node:#fffdf8;--on:#222020;--red:#b8321f;--red-bg:#f6dfd8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.serif{font-family:"Songti SC","STSong","SimSun",serif}
+.intro{max-width:1240px;margin:0 auto;padding:56px 24px 8px}
+h1{font-size:44px;line-height:1.25;margin:0;font-weight:600}
+.intro p{color:var(--soft);max-width:640px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+.steps{padding:20vh 0 40vh;min-width:0}
+.step div{min-width:0;max-width:100%}
+.step{min-height:72vh;display:flex;align-items:center}
+.step div{border-left:2px solid var(--hair);padding:4px 0 4px 18px;transition:border-color .3s,opacity .3s;opacity:.35}
+.step.on div{border-color:var(--ink);opacity:1}
+.step.bad.on div{border-color:var(--red)}
+.step h2{font-size:24px;margin:0 0 6px;font-weight:600}
+.step p{margin:0}
+.q{display:block;margin-top:10px;font-size:14px;color:var(--soft)}
+.code{margin:14px 0 0;border:1px solid var(--hair);border-radius:10px;overflow:hidden;background:#f3ede3}
+.code figcaption{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft);padding:7px 12px;border-bottom:1px solid var(--hair);background:#ece4d6}
+.code pre{margin:0;padding:10px 12px;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow-x:auto;color:#2a2622}
+.step.bad .code{border-color:var(--red)}
+.stage{position:sticky;top:6vh;height:88vh;display:flex;flex-direction:column;justify-content:center}
+svg{width:100%;height:auto}
+.nd rect{fill:var(--node);stroke:var(--hair);stroke-width:1.5;transition:all .35s}
+.nd text{fill:var(--ink);font-size:15px;transition:fill .35s}
+.nd .sub{font-size:12px;fill:var(--soft)}
+.nd.on rect{fill:var(--on);stroke:var(--on)}
+.nd.on text{fill:#fffdf8}
+.nd.bad rect{fill:var(--red);stroke:var(--red)}
+.nd.bad text{fill:#fffdf8}
+.ln{stroke:var(--hair);stroke-width:2;fill:none}
+#tok{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.card{margin-top:14px;background:#fffdf8;border:1px solid var(--hair);border-radius:12px;padding:12px 16px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:96px;white-space:pre-wrap}
+.card.bad{border-color:var(--red);background:var(--red-bg);color:var(--red)}
+.cardk{font:12px/1 -apple-system,"PingFang SC",sans-serif;color:var(--soft);margin-top:8px}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.stage{order:-1;top:0;height:auto;background:var(--paper);padding:8px 0;z-index:2;border-bottom:1px solid var(--hair)}.card{min-height:0;font-size:12.5px;padding:8px 12px}.cardk{display:none}.steps{padding-top:4vh}.step{min-height:70vh}}
+.end{max-width:1240px;margin:0 auto;padding:24px 24px 56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:900px){.end{grid-template-columns:1fr}}
+.end div{border-top:1px solid var(--ink);padding-top:10px;font-size:15px}
+.end b{display:block;font-size:19px}
+.foot{max-width:1240px;margin:0 auto;padding:0 24px 40px;font-size:12px;color:var(--soft)}
+</style>
+</head>
+<body>
+<section class="intro">
+<h1 class="serif">一句话，怎样进入成员 CRM</h1>
+<p>工作坊社群里，教研组长 A 说了一句「新老师复盘时不开口」。往下滚，看这句话被转写、读懂、核对、记下，最后变成运营者下一步的一句话。每一步下面是仓库里真实的代码。人物与对话为模拟。</p>
+</section>
+<div class="wrap">
+<div class="steps" id="steps">
+<section class="step" data-n="rec" data-card="三月工作坊，约两小时，全程录音。会后转写成带说话人标签的 CSV。"><div><h2 class="serif">先有一场工作坊</h2><p>社群每月聚一次，围绕一个主题聊两小时。成员的困难常在讨论里顺口说出。</p><figure class="code"><figcaption>输入 · examples/workshop-asr.csv（转写工具的真实输出格式）</figcaption><pre>file,start,end,duration,speaker,text
+workshop-demo.m4a,250.4,263.8,13.4,SPEAKER_00,我们组复盘的时候，新老师都等我先点评，自己不说遇到了什么困难。我想少给意见、多提问，但不知道开场该怎么问。</pre></figure></div></section>
+<section class="step" data-n="asr" data-card="00:04:10  说话人1：我们组复盘的时候，新老师都等我先点评，自己不说遇到了什么困难。"><div><h2 class="serif">录音变成文字</h2><p>转写工具记下几分几秒、哪个声音、说了什么。飞书妙记、腾讯会议逐字稿或本地转写，先问手上有哪种。</p><span class=q>之后每条记录都要能回到原话，所以每句带上时间和行号。</span><figure class="code"><figcaption>scripts/transcript.py · read_transcript()</figcaption><pre>messages.append({
+    &quot;anchor&quot;: f&quot;{clock(row[&#x27;start&#x27;])}@L{reader.line_num}&quot;,
+    &quot;author&quot;: confirmed.get(label, f&quot;unmapped:{label}&quot;),
+    &quot;date&quot;: workshop_date,
+    &quot;text&quot;: said,
+})</pre></figure></div></section>
+<section class="step" data-n="spk" data-card="说话人1 = 成员 A"><div><h2 class="serif">确认是谁说的</h2><p>工具只知道「说话人1」。运营者确认一次：这是成员 A。</p><span class=q>声纹换个场地就可能认错，所以由人确认；没确认的标成 unmapped，不猜。</span><figure class="code"><figcaption>examples/workshop-speakers.json · 运营者确认的对应</figcaption><pre>{
+  &quot;workshop_date&quot;: &quot;2026-03-04&quot;,
+  &quot;confirmed_by&quot;: &quot;运营者对照录像核对；SPEAKER_02 未能确认&quot;,
+  &quot;speakers&quot;: {
+    &quot;SPEAKER_00&quot;: &quot;wxid_demo_a&quot;,</pre></figure></div></section>
+<section class="step" data-n="ai" data-card="类型　卡点（待推进）
+议题　复盘时新人不开口
+标签　复盘、新人
+原话　「新老师都等我先点评，自己不说遇到了什么困难。」"><div><h2 class="serif">AI 读出：这是 A 的卡点</h2><p>AI 判断这句话是想尝试、卡住，还是能帮别人，并摘出原话。理解意思需要上下文，这一步交给 AI。</p><figure class="code"><figcaption>scripts/extract.py · 给模型的规则（节选）</figcaption><pre>- quote 必须逐字摘自该条发言。
+- 如果是在更新下面「已有记录」里同一位成员的旧议题，写 follows（source、anchor、topic 照抄旧记录），状态改成 resolved / withdrawn / trying 时尤其要写。
+- tags 只能从这个固定列表里选 1–3 个：{json.dumps(roster.get(&#x27;tags&#x27;, []), ensure_ascii=False)}。引荐和话题靠共同标签配对，列表外的标签会被脚本拦下。</pre></figure><figure class="code"><figcaption>scripts/extract.py · pin_messages()：核对时用原始输入，不用模型抄回来的</figcaption><pre>def pin_messages(batch, messages):
+    &quot;&quot;&quot;Quotes are checked against `messages`, so they must be the input, never the model&#x27;s copy.&quot;&quot;&quot;
+    changed = batch.get(&quot;messages&quot;) != messages
+    batch[&quot;messages&quot;] = messages
+    return changed</pre></figure></div></section>
+<section class="step" data-n="check" data-card="✓ 出处存在　✓ 说话人对得上　✓ 只对应一位成员
+✓ 原话逐字在原文里　✓ 类型和标签在范围内"><div><h2 class="serif">代码逐项核对</h2><p>有唯一答案的事交给代码。任何一项不过，就停下，不写入。</p><figure class="code"><figcaption>scripts/sync.py · 原话必须逐字出现在原文</figcaption><pre>quote = required_text(signal.get(&quot;quote&quot;), &quot;quote&quot;)
+if quote not in text:
+    raise ValueError(&quot;quote_missing_from_source&quot;)</pre></figure><figure class="code"><figcaption>scripts/sync.py · 说话人必须只对应一位成员</figcaption><pre>member_ids = members.get(author, [])
+if len(member_ids) != 1:
+    raise ValueError(&quot;member_missing_or_ambiguous&quot;)</pre></figure></div></section>
+<section class="step" data-n="crm" data-card="成员 A · 复盘时新人不开口
+3 月 4 日　待推进　（工作坊 00:04:10）"><div><h2 class="serif">记进 A 的时间线</h2><p>每人每个议题一条线。只存摘要、状态、日期和出处，不存聊天全文。同一句按出处算唯一编号，重跑不会多记；写完立刻读回比对。</p><figure class="code"><figcaption>scripts/sync.py · apply_local()：去重写入，再读回</figcaption><pre>insert = db.execute(&quot;INSERT INTO crm_insights VALUES (?, ?, ?, ?, ?) &quot;
+                    &quot;ON CONFLICT(key) DO NOTHING&quot;, (key, *values))
+readback = db.execute(&quot;SELECT member_id, observed_date, source_json, signals_json &quot;
+                      &quot;FROM crm_insights WHERE key = ?&quot;, (key,)).fetchone()
+if insert.rowcount == 1:
+    if readback != values:
+        raise RuntimeError(f&quot;Readback failed for {key}&quot;)</pre></figure></div></section>
+<section class="step" data-n="wx,read,ai,check,crm" data-card="4 月 8 日 A：「新人不开口的问题算是解决了。」
+
+3 月 4 日　待推进
+4 月 8 日　已解决　（指回三月那条，同一个人）"><div><h2 class="serif">一个月后，群里接上了</h2><p>每周三晚 10 点只读工作号所在群的新消息；关机就开机补跑。A 说解决了，新记录指回三月那条。</p><figure class="code"><figcaption>scripts/chat.py · 用消息 ID 和微信 ID，不用昵称</figcaption><pre>messages.append({&quot;anchor&quot;: ident[&quot;server_id_str&quot;], &quot;author&quot;: message[&quot;sender_wxid&quot;],
+                 &quot;date&quot;: day, &quot;text&quot;: message[&quot;text&quot;]})</pre></figure><figure class="code"><figcaption>scripts/sync.py · 新记录必须指向同一个人的旧记录</figcaption><pre>if earlier is None:
+    raise LookupError(&quot;follows_missing&quot;)
+if earlier[0] != row[&quot;member_id&quot;]:
+    raise LookupError(&quot;follows_other_member&quot;)</pre></figure></div></section>
+<section class="step" data-n="board" data-card="跟进　A 在试卡片，一个月没消息：效果怎样？
+引荐　C 复盘太安静 ↔ B 有匿名卡片提纲
+话题　三人都在聊复盘，下次工作坊一起聊"><div><h2 class="serif">变成运营者的下一句话</h2><p>看板列出该追问谁、介绍谁认识谁、下次聊什么。只给运营者看，不自动发消息。沉默不等于解决。</p><figure class="code"><figcaption>scripts/board.py · 跟进问句与引荐配对</figcaption><pre>QUESTION = {
+    (&quot;interest&quot;, &quot;trying&quot;): &quot;在试的{topic}，现在效果怎么样？有新的卡点吗？&quot;,
+    (&quot;problem&quot;, &quot;trying&quot;): &quot;{topic}正在用新办法处理，进展怎么样？&quot;,
+    (&quot;interest&quot;, &quot;active&quot;): &quot;之前提到的{topic}，后来有进展吗？&quot;,
+    (&quot;problem&quot;, &quot;active&quot;): &quot;{topic}现在还卡着吗？&quot;,
+}
+...
+shared = set(need[&quot;tags&quot;]) &amp; set(offer[&quot;tags&quot;])
+if shared and need[&quot;member&quot;] != offer[&quot;member&quot;]:</pre></figure></div></section>
+<section class="step bad" data-n="ai,!check" data-card="AI 写的原话：「新老师都不愿意说自己遇到了什么困难。」
+原文里没有这句 → 拦下，进待核对，不写入" data-bad="1"><div><h2 class="serif">如果 AI 改写了原话</h2><p>意思差不多，但原文里没有这句。代码逐字比对，拦下。</p><figure class="code"><figcaption>python3 scripts/trace.py 的输出</figcaption><pre>结论：[{&#x27;anchor&#x27;: &#x27;00:04:10@L2&#x27;, &#x27;reason&#x27;: &#x27;quote_missing_from_source&#x27;}]</pre></figure></div></section>
+<section class="step bad" data-n="!spk,!check" data-card="说话人3：「我也想要那份提纲。」
+没人认出是谁 → 拦下，等运营者补确认" data-bad="1"><div><h2 class="serif">如果没人认出说话人</h2><p>不猜。这句话进「待核对」，由运营者决定补确认还是放弃。</p><figure class="code"><figcaption>python3 scripts/trace.py 的输出</figcaption><pre>结论：[{&#x27;anchor&#x27;: &#x27;00:06:00@L5&#x27;, &#x27;reason&#x27;: &#x27;member_missing_or_ambiguous&#x27;}]</pre></figure></div></section>
+</div>
+<div class="stage">
+<svg viewBox="0 0 640 560" id="g" role="img" aria-label="系统图：两路输入，AI 读出，代码核对，写入 CRM，生成看板">
+<path class="ln" d="M190 67 H216"/><path class="ln" d="M370 67 H396"/><path class="ln" d="M190 187 H216"/><path class="ln" d="M370 187 H396"/>
+<path class="ln" d="M475 94 V160"/><path class="ln" d="M475 214 V280"/><path class="ln" d="M475 334 V400"/><path class="ln" d="M396 307 H370"/><path class="ln" d="M475 454 V484"/>
+<path class="ln" d="M396 511 H120 V214" stroke-dasharray="5 5"/>
+<text x="140" y="536" font-size="12" fill="#6b6560">运营者开口，成员回复又进来</text>
+<g class="nd" data-k="rec"><rect x="40" y="40" width="150" height="54" rx="10"/><text x="56" y="64">工作坊录音</text><text class="sub" x="56" y="83">每月一次</text></g>
+<g class="nd" data-k="asr"><rect x="216" y="40" width="154" height="54" rx="10"/><text x="232" y="64">录音变文字</text><text class="sub" x="232" y="83">带时间和说话人</text></g>
+<g class="nd" data-k="spk"><rect x="396" y="40" width="158" height="54" rx="10"/><text x="412" y="64">确认是谁</text><text class="sub" x="412" y="83">运营者确认一次</text></g>
+<g class="nd" data-k="wx"><rect x="40" y="160" width="150" height="54" rx="10"/><text x="56" y="184">微信群</text><text class="sub" x="56" y="203">工作号所在群</text></g>
+<g class="nd" data-k="read"><rect x="216" y="160" width="154" height="54" rx="10"/><text x="232" y="184">只读新消息</text><text class="sub" x="232" y="203">每周三 22:00</text></g>
+<g class="nd" data-k="ai"><rect x="396" y="160" width="158" height="54" rx="10"/><text x="412" y="184">AI 读出需求</text><text class="sub" x="412" y="203">想试 · 卡点 · 能帮</text></g>
+<g class="nd" data-k="review"><rect x="216" y="280" width="154" height="54" rx="10"/><text x="232" y="304">待核对</text><text class="sub" x="232" y="323">运营者决定</text></g>
+<g class="nd" data-k="check"><rect x="396" y="280" width="158" height="54" rx="10"/><text x="412" y="304">代码核对</text><text class="sub" x="412" y="323">五项，不过就停</text></g>
+<g class="nd" data-k="crm"><rect x="396" y="400" width="158" height="54" rx="10"/><text x="412" y="424">成员 CRM</text><text class="sub" x="412" y="443">每人每议题一条线</text></g>
+<g class="nd" data-k="board"><rect x="396" y="484" width="158" height="54" rx="10"/><text x="412" y="508">下一步看板</text><text class="sub" x="412" y="527">跟进 · 引荐 · 话题</text></g>
+<g id="tok"><circle r="9" fill="#b8321f" stroke="#fffdf8" stroke-width="3"/></g>
+</svg>
+<div class="cardk">这一步的样子（模拟）</div>
+<div class="card" id="card"></div>
+</div>
+</div>
+<section class="end">
+<div><b class="serif">我负责的部分</b>需求由社群负责人提出，CRM 和信息提取 Skill 由我设计和完成。在深度汇谈时，我用 AI 从工作坊讨论和群聊中整理每位成员的兴趣和问题，人工复核后写入飞书 CRM，用于新人入群时的成员引介。这个公开版本用模拟数据重做，用本地数据库代替当时的飞书表，并把检查做成了代码。</div>
+<div><b class="serif">怎样检查提取结果</b>① 代码拦下能确定的错：原话、身份、指向、标签、重复。② 被拦下的由人判断。③ 看结果是否合理：一次真实运行里检查全部通过，引荐却没出现，原因是模型的标签不统一；改成固定标签表后重跑，引荐出现了。</div>
+<div><b class="serif">自己跑一遍</b><code>python3 scripts/trace.py</code> 复现本页每一步；<code>examples/extraction-run/</code> 保存了真实模型运行的提示词和原始回答。代码：<a href="https://github.com/George-Qiaomu/workshop-member-crm" style="color:inherit">github.com/George-Qiaomu/workshop-member-crm</a></div>
+</section>
+<p class="foot">模拟数据 · 李乔木</p>
+<script>
+const pos={rec:[190,40],asr:[370,40],spk:[554,40],wx:[190,160],read:[370,160],ai:[554,160],review:[370,280],check:[554,280],crm:[554,400],board:[554,484]};
+const tok=document.getElementById('tok'),card=document.getElementById('card');
+function act(step){
+ document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s===step));
+ const ks=step.dataset.n.split(',');
+ document.querySelectorAll('.nd').forEach(n=>{n.classList.remove('on','bad')});
+ ks.forEach(k=>{const bad=k.startsWith('!'),key=k.replace('!','');const n=document.querySelector(`.nd[data-k="${key}"]`);if(n)n.classList.add(bad?'bad':'on');});
+ if(step.dataset.bad){document.querySelector('.nd[data-k="review"]').classList.add('bad');}
+ const last=ks[ks.length-1].replace('!',''),p=pos[last];
+ tok.setAttribute('transform',`translate(${p[0]-4},${p[1]+6})`);tok.style.transform=`translate(${p[0]-4}px,${p[1]+6}px)`;
+ card.textContent=step.dataset.card;card.classList.toggle('bad',!!step.dataset.bad);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)act(e.target)}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.step').forEach(s=>io.observe(s));
+act(document.querySelector('.step'));
+</script>
+</body>
+</html>

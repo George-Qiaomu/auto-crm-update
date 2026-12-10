@@ -1,0 +1,82 @@
+{
+  "source": {
+    "scope": "demo-club",
+    "kind": "group_chat",
+    "id": "demo-group@chatroom"
+  },
+  "messages": [
+    {
+      "anchor": "7300000000000000601",
+      "author": "wxid_demo_c",
+      "date": "2026-04-06",
+      "text": "我带的项目组每周复盘也很安静，大家只报进度不提问题。有没有好用的复盘提纲？"
+    },
+    {
+      "anchor": "7300000000000000701",
+      "author": "wxid_demo_a",
+      "date": "2026-04-08",
+      "text": "新人不开口的问题算是解决了。上周教研用了匿名卡片，新老师第一次主动说了卡在哪里。现在每次复盘都先写卡片。"
+    },
+    {
+      "anchor": "7300000000000000801",
+      "author": "wxid_demo_b",
+      "date": "2026-04-08",
+      "text": "太好了，恭喜！"
+    }
+  ],
+  "candidates": [
+    {
+      "anchor": "7300000000000000601",
+      "author": "wxid_demo_c",
+      "disposition": "ready",
+      "signals": [
+        {
+          "kind": "problem",
+          "status": "active",
+          "topic": "项目组复盘只报进度不提问题",
+          "summary": "项目组每周复盘时，大家只报进度，成员希望找到好用的复盘提纲。",
+          "quote": "我带的项目组每周复盘也很安静，大家只报进度不提问题。有没有好用的复盘提纲？",
+          "tags": ["复盘", "提问", "主持"]
+        }
+      ]
+    },
+    {
+      "anchor": "7300000000000000701",
+      "author": "wxid_demo_a",
+      "disposition": "ready",
+      "signals": [
+        {
+          "kind": "problem",
+          "status": "resolved",
+          "topic": "复盘时新人不开口",
+          "summary": "上周教研使用匿名卡片后，新老师第一次主动说出卡点。成员认为新人不开口的问题已解决。",
+          "quote": "新人不开口的问题算是解决了。上周教研用了匿名卡片，新老师第一次主动说了卡在哪里。",
+          "tags": ["复盘", "新人", "主持"],
+          "follows": {
+            "source": "workshop-demo",
+            "anchor": "00:04:10@L2",
+            "topic": "复盘开场提问"
+          }
+        },
+        {
+          "kind": "interest",
+          "status": "trying",
+          "topic": "教研讨论先写卡片再发言",
+          "summary": "上周教研已用过匿名卡片，现在每次复盘都先写卡片。",
+          "quote": "上周教研用了匿名卡片，新老师第一次主动说了卡在哪里。现在每次复盘都先写卡片。",
+          "tags": ["主持", "复盘"],
+          "follows": {
+            "source": "workshop-demo",
+            "anchor": "00:05:23@L4",
+            "topic": "教研讨论先写卡片再发言"
+          }
+        }
+      ]
+    },
+    {
+      "anchor": "7300000000000000801",
+      "author": "wxid_demo_b",
+      "disposition": "omit"
+    }
+  ]
+}

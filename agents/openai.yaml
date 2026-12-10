@@ -1,4 +1,4 @@
 interface:
   display_name: "成员线索与工作坊回顾"
-  short_description: "从工作坊和指定群聊整理有来源的成员需求、CRM 状态变化与微信群金句"
-  default_prompt: "用 $member-insights-crm 整理这期工作坊的成员信息与状态变化，生成 CRM 更新预览和微信群金句稿。"
+  short_description: "从工作坊和指定群聊整理有来源的成员需求、CRM 议题线、下一步看板与微信群金句"
+  default_prompt: "用 $member-insights-crm 整理这期工作坊的成员信息与状态变化，生成 CRM 更新预览、下一步看板和微信群金句稿。"

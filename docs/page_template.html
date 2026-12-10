@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一句话怎样进入成员 CRM</title>
+<meta name="description" content="用模拟数据展示：工作坊和微信群里的一句话，经过转写、AI 提取、代码核对，写入成员 CRM，再变成跟进和引荐。每一步附真实代码。">
+<style>
+:root{--paper:#faf6ef;--ink:#222020;--soft:#6b6560;--hair:#ddd5c8;--node:#fffdf8;--on:#222020;--red:#b8321f;--red-bg:#f6dfd8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.serif{font-family:"Songti SC","STSong","SimSun",serif}
+.intro{max-width:1240px;margin:0 auto;padding:56px 24px 8px}
+h1{font-size:44px;line-height:1.25;margin:0;font-weight:600}
+.intro p{color:var(--soft);max-width:640px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+.steps{padding:20vh 0 40vh;min-width:0}
+.step div{min-width:0;max-width:100%}
+.step{min-height:72vh;display:flex;align-items:center}
+.step div{border-left:2px solid var(--hair);padding:4px 0 4px 18px;transition:border-color .3s,opacity .3s;opacity:.35}
+.step.on div{border-color:var(--ink);opacity:1}
+.step.bad.on div{border-color:var(--red)}
+.step h2{font-size:24px;margin:0 0 6px;font-weight:600}
+.step p{margin:0}
+.q{display:block;margin-top:10px;font-size:14px;color:var(--soft)}
+.code{margin:14px 0 0;border:1px solid var(--hair);border-radius:10px;overflow:hidden;background:#f3ede3}
+.code figcaption{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft);padding:7px 12px;border-bottom:1px solid var(--hair);background:#ece4d6}
+.code pre{margin:0;padding:10px 12px;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow-x:auto;color:#2a2622}
+.step.bad .code{border-color:var(--red)}
+.stage{position:sticky;top:6vh;height:88vh;display:flex;flex-direction:column;justify-content:center}
+svg{width:100%;height:auto}
+.nd rect{fill:var(--node);stroke:var(--hair);stroke-width:1.5;transition:all .35s}
+.nd text{fill:var(--ink);font-size:15px;transition:fill .35s}
+.nd .sub{font-size:12px;fill:var(--soft)}
+.nd.on rect{fill:var(--on);stroke:var(--on)}
+.nd.on text{fill:#fffdf8}
+.nd.bad rect{fill:var(--red);stroke:var(--red)}
+.nd.bad text{fill:#fffdf8}
+.ln{stroke:var(--hair);stroke-width:2;fill:none}
+#tok{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.card{margin-top:14px;background:#fffdf8;border:1px solid var(--hair);border-radius:12px;padding:12px 16px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:96px;white-space:pre-wrap}
+.card.bad{border-color:var(--red);background:var(--red-bg);color:var(--red)}
+.cardk{font:12px/1 -apple-system,"PingFang SC",sans-serif;color:var(--soft);margin-top:8px}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.stage{order:-1;top:0;height:auto;background:var(--paper);padding:8px 0;z-index:2;border-bottom:1px solid var(--hair)}.card{min-height:0;font-size:12.5px;padding:8px 12px}.cardk{display:none}.steps{padding-top:4vh}.step{min-height:70vh}}
+.end{max-width:1240px;margin:0 auto;padding:24px 24px 56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:900px){.end{grid-template-columns:1fr}}
+.end div{border-top:1px solid var(--ink);padding-top:10px;font-size:15px}
+.end b{display:block;font-size:19px}
+.foot{max-width:1240px;margin:0 auto;padding:0 24px 40px;font-size:12px;color:var(--soft)}
+</style>
+</head>
+<body>
+<section class="intro">
+<h1 class="serif">一句话，怎样进入成员 CRM</h1>
+<p>工作坊社群里，教研组长 A 说了一句「新老师复盘时不开口」。往下滚，看这句话被转写、读懂、核对、记下，最后变成运营者下一步的一句话。每一步下面是仓库里真实的代码。人物与对话为模拟。</p>
+</section>
+<div class="wrap">
+<div class="steps" id="steps">
+<!--STEPS-->
+</div>
+<div class="stage">
+<svg viewBox="0 0 640 560" id="g" role="img" aria-label="系统图：两路输入，AI 读出，代码核对，写入 CRM，生成看板">
+<path class="ln" d="M190 67 H216"/><path class="ln" d="M370 67 H396"/><path class="ln" d="M190 187 H216"/><path class="ln" d="M370 187 H396"/>
+<path class="ln" d="M475 94 V160"/><path class="ln" d="M475 214 V280"/><path class="ln" d="M475 334 V400"/><path class="ln" d="M396 307 H370"/><path class="ln" d="M475 454 V484"/>
+<path class="ln" d="M396 511 H120 V214" stroke-dasharray="5 5"/>
+<text x="140" y="536" font-size="12" fill="#6b6560">运营者开口，成员回复又进来</text>
+<g class="nd" data-k="rec"><rect x="40" y="40" width="150" height="54" rx="10"/><text x="56" y="64">工作坊录音</text><text class="sub" x="56" y="83">每月一次</text></g>
+<g class="nd" data-k="asr"><rect x="216" y="40" width="154" height="54" rx="10"/><text x="232" y="64">录音变文字</text><text class="sub" x="232" y="83">带时间和说话人</text></g>
+<g class="nd" data-k="spk"><rect x="396" y="40" width="158" height="54" rx="10"/><text x="412" y="64">确认是谁</text><text class="sub" x="412" y="83">运营者确认一次</text></g>
+<g class="nd" data-k="wx"><rect x="40" y="160" width="150" height="54" rx="10"/><text x="56" y="184">微信群</text><text class="sub" x="56" y="203">工作号所在群</text></g>
+<g class="nd" data-k="read"><rect x="216" y="160" width="154" height="54" rx="10"/><text x="232" y="184">只读新消息</text><text class="sub" x="232" y="203">每周三 22:00</text></g>
+<g class="nd" data-k="ai"><rect x="396" y="160" width="158" height="54" rx="10"/><text x="412" y="184">AI 读出需求</text><text class="sub" x="412" y="203">想试 · 卡点 · 能帮</text></g>
+<g class="nd" data-k="review"><rect x="216" y="280" width="154" height="54" rx="10"/><text x="232" y="304">待核对</text><text class="sub" x="232" y="323">运营者决定</text></g>
+<g class="nd" data-k="check"><rect x="396" y="280" width="158" height="54" rx="10"/><text x="412" y="304">代码核对</text><text class="sub" x="412" y="323">五项，不过就停</text></g>
+<g class="nd" data-k="crm"><rect x="396" y="400" width="158" height="54" rx="10"/><text x="412" y="424">成员 CRM</text><text class="sub" x="412" y="443">每人每议题一条线</text></g>
+<g class="nd" data-k="board"><rect x="396" y="484" width="158" height="54" rx="10"/><text x="412" y="508">下一步看板</text><text class="sub" x="412" y="527">跟进 · 引荐 · 话题</text></g>
+<g id="tok"><circle r="9" fill="#b8321f" stroke="#fffdf8" stroke-width="3"/></g>
+</svg>
+<div class="cardk">这一步的样子（模拟）</div>
+<div class="card" id="card"></div>
+</div>
+</div>
+<section class="end">
+<div><b class="serif">我负责的部分</b>需求由社群负责人提出，CRM 和信息提取 Skill 由我设计和完成。在深度汇谈时，我用 AI 从工作坊讨论和群聊中整理每位成员的兴趣和问题，人工复核后写入飞书 CRM，用于新人入群时的成员引介。这个公开版本用模拟数据重做，用本地数据库代替当时的飞书表，并把检查做成了代码。</div>
+<div><b class="serif">怎样检查提取结果</b>① 代码拦下能确定的错：原话、身份、指向、标签、重复。② 被拦下的由人判断。③ 看结果是否合理：一次真实运行里检查全部通过，引荐却没出现，原因是模型的标签不统一；改成固定标签表后重跑，引荐出现了。</div>
+<div><b class="serif">自己跑一遍</b><code>python3 scripts/trace.py</code> 复现本页每一步；<code>examples/extraction-run/</code> 保存了真实模型运行的提示词和原始回答。代码：<a href="https://github.com/George-Qiaomu/workshop-member-crm" style="color:inherit">github.com/George-Qiaomu/workshop-member-crm</a></div>
+</section>
+<p class="foot">模拟数据 · 李乔木</p>
+<script>
+const pos={rec:[190,40],asr:[370,40],spk:[554,40],wx:[190,160],read:[370,160],ai:[554,160],review:[370,280],check:[554,280],crm:[554,400],board:[554,484]};
+const tok=document.getElementById('tok'),card=document.getElementById('card');
+function act(step){
+ document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s===step));
+ const ks=step.dataset.n.split(',');
+ document.querySelectorAll('.nd').forEach(n=>{n.classList.remove('on','bad')});
+ ks.forEach(k=>{const bad=k.startsWith('!'),key=k.replace('!','');const n=document.querySelector(`.nd[data-k="${key}"]`);if(n)n.classList.add(bad?'bad':'on');});
+ if(step.dataset.bad){document.querySelector('.nd[data-k="review"]').classList.add('bad');}
+ const last=ks[ks.length-1].replace('!',''),p=pos[last];
+ tok.setAttribute('transform',`translate(${p[0]-4},${p[1]+6})`);tok.style.transform=`translate(${p[0]-4}px,${p[1]+6}px)`;
+ card.textContent=step.dataset.card;card.classList.toggle('bad',!!step.dataset.bad);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)act(e.target)}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.step').forEach(s=>io.observe(s));
+act(document.querySelector('.step'));
+</script>
+</body>
+</html>

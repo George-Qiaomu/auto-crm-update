@@ -1,11 +1,21 @@
 {
   "scope": "demo-club",
   "members": {
-    "a": [
+    "wxid_demo_a": [
       "demo-A"
     ],
-    "b": [
+    "wxid_demo_b": [
       "demo-B"
+    ],
+    "wxid_demo_c": [
+      "demo-C"
     ]
-  }
+  },
+  "tags": [
+    "复盘",
+    "新人",
+    "提问",
+    "主持",
+    "反馈"
+  ]
 }

@@ -28,7 +28,9 @@ CRM 成员映射 `roster.json` 由已确认的成员关联生成。键为同一 
 ```
 
 - 来源类型为 `workshop`、`group_chat`、`survey`。每个 `anchor` 唯一，同一定位只有一个候选。`author` 必须与发言记录相同。
-- 线索类型为 `interest`、`problem`、`offer`。状态为 `active`、`resolved`、`withdrawn`。`active` 表示发言当时成立；给出引荐前要检查目前是否仍适用。`resolved` 或 `withdrawn` 需要本人明确表达，并关联可辨认的原主题。整理最新状态时按证据日期和来源顺序判断，冲突未解决时不自动给出当前状态。
+- 线索类型为 `interest`、`problem`、`offer`。状态为 `active`、`trying`、`resolved`、`withdrawn`。`active` 表示发言当时成立；给出引荐前要检查目前是否仍适用。`trying` 表示本人说已经在做或在用。`resolved` 或 `withdrawn` 需要本人明确表达，并必须带 `follows`。整理最新状态时按证据日期和来源顺序判断，冲突未解决时不自动给出当前状态。
+- `tags` 为可选的标签数组，用于引荐和话题。`roster.json` 有 `tags` 固定表时，表外的标签进入待核对（`unknown_tag:<标签>`）。
+- `follows` 指向这条线索更新的旧线索：`{"source": "<旧来源 id>", "anchor": "<旧定位>", "topic": "<旧主题>"}`，须在同一 `scope`。写入时脚本检查旧线索存在、属于同一成员，并让新线索继承它的议题线 `thread`；不满足时该行进入 `review`，不写入。
 - `disposition` 为 `ready`、`review` 或 `omit`。`review` 可加精简 `reason`，`omit` 留定位即可，二者可省略 `signals`。脚本核对来源、作者、身份和引文是否匹配。语义、谁在表达需求、资料受众与当前状态由执行 Skill 的助手核对。
 - 稳定键取来源和定位。后续消息提供新证据时追加新行。重跑同一发言只保留一行。已有行的成员归属或摘要发生变化时报告冲突，供人工核实。入库字段仅包含摘要、成员记录 ID、状态、日期和定位。
 
@@ -37,4 +39,4 @@ python3 scripts/sync.py batch.json roster.json
 python3 scripts/sync.py batch.json roster.json --sqlite pilot-crm.sqlite
 ```
 
-默认只输出 JSON 写入预览与待核对项。指定 `--sqlite` 时在本地数据库事务中追加 `crm_insights`，读回验证后返回 `created`、`unchanged` 或 `conflict`。`ready` 是本轮可进入写入的行数，真正应用的结果取 `applied`。姓名、聊天全文和 `quote` 不进入数据库。需要保留原文时使用受限的本地工作目录，并复用源系统作为完整记录。
+默认只输出 JSON 写入预览与待核对项。指定 `--sqlite` 时在本地数据库事务中追加 `crm_insights`，读回验证后返回 `created`、`unchanged`、`conflict` 或 `review`。`ready` 是本轮可进入写入的行数，真正应用的结果取 `applied`。姓名、聊天全文和 `quote` 不进入数据库。需要保留原文时使用受限的本地工作目录，并复用源系统作为完整记录。
