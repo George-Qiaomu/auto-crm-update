@@ -84,7 +84,7 @@ svg{width:100%;height:auto}
 </div>
 </div>
 <section class="end">
-<div><b class="serif">我负责的部分</b>需求由社群负责人提出，CRM 和信息提取 Skill 由我设计和完成。在深度汇谈时，我用 AI 从工作坊讨论和群聊中整理每位成员的兴趣和问题，人工复核后写入飞书 CRM，用于新人入群时的成员引介。这个公开版本用模拟数据重做，用本地数据库代替当时的飞书表，并把检查做成了代码。</div>
+<div><b class="serif">我负责的部分</b>需求由社群负责人提出，CRM 和信息提取 Skill 由我设计和完成。在上一份工作中，我用 AI 从工作坊讨论和群聊中整理每位成员的兴趣和问题，人工复核后写入飞书 CRM，用于新人入群时的成员引介。这个公开版本用模拟数据重做，用本地数据库代替当时的飞书表，并把检查做成了代码。</div>
 <div><b class="serif">怎样检查提取结果</b>① 代码拦下能确定的错：原话、身份、指向、标签、重复。② 被拦下的由人判断。③ 看结果是否合理：一次真实运行里检查全部通过，引荐却没出现，原因是模型的标签不统一；改成固定标签表后重跑，引荐出现了。</div>
 <div><b class="serif">自己跑一遍</b><code>python3 scripts/trace.py</code> 复现本页每一步；<code>examples/extraction-run/</code> 保存了真实模型运行的提示词和原始回答。代码：<a href="https://github.com/George-Qiaomu/auto-crm-update" style="color:inherit">github.com/George-Qiaomu/auto-crm-update</a></div>
 </section>
